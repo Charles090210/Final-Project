@@ -1,0 +1,30 @@
+[gd_scene load_steps=7 format=3 uid="uid://bbrty35xiqxhp"]
+
+[ext_resource type="Texture2D" uid="uid://ir1h7833dllq" path="res://Ground Texture/forest_floor_diff_4k.png" id="1_txmc1"]
+[ext_resource type="Texture2D" uid="uid://fdcf4v17ywvb" path="res://Ground Texture/forest_floor_nor_gl_4k.png" id="2_m1xhl"]
+[ext_resource type="Texture2D" uid="uid://byk8g5kghiwa1" path="res://Ground Texture/forest_floor_rough_4k.png" id="3_b0lfo"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xhqo6"]
+albedo_texture = ExtResource("1_txmc1")
+roughness_texture = ExtResource("3_b0lfo")
+normal_enabled = true
+normal_texture = ExtResource("2_m1xhl")
+uv1_scale = Vector3(10, 10, 10)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_68grq"]
+size = Vector2(300, 300)
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_txmc1"]
+
+[node name="level1" type="Node3D"]
+
+[node name="Platform" type="Node" parent="."]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Platform"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Platform/StaticBody3D"]
+material_override = SubResource("StandardMaterial3D_xhqo6")
+mesh = SubResource("PlaneMesh_68grq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform/StaticBody3D"]
+shape = SubResource("WorldBoundaryShape3D_txmc1")
