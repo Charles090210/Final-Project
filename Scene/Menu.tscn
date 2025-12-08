@@ -1,0 +1,44 @@
+[gd_scene load_steps=9 format=3 uid="uid://be3r41jns1ud"]
+
+[ext_resource type="Script" uid="uid://ed3l20b67415" path="res://Scripts/menu.gd" id="1_dvvdh"]
+[ext_resource type="Texture2D" uid="uid://dmja5shn8m5d5" path="res://Menu Textures/curly_teddy_checkered_diff_4k.png" id="2_cenux"]
+[ext_resource type="Texture2D" uid="uid://c80d3wowvpon7" path="res://Menu Textures/curly_teddy_checkered_nor_gl_4k.png" id="3_jt11a"]
+[ext_resource type="Texture2D" uid="uid://dch7gctidll6y" path="res://Menu Textures/curly_teddy_checkered_rough_4k.png" id="4_6q48h"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cenux"]
+albedo_color = Color(0.19601429, 0.36278936, 0.30087304, 1)
+
+[sub_resource type="TextMesh" id="TextMesh_mcucm"]
+material = SubResource("StandardMaterial3D_cenux")
+text = "Game Over"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5g6b6"]
+albedo_texture = ExtResource("2_cenux")
+roughness_texture = ExtResource("4_6q48h")
+normal_enabled = true
+normal_texture = ExtResource("3_jt11a")
+
+[sub_resource type="BoxMesh" id="BoxMesh_dvvdh"]
+
+[node name="Menu" type="Node3D"]
+script = ExtResource("1_dvvdh")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.09749925)
+mesh = SubResource("TextMesh_mcucm")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
+transform = Transform3D(2.747147, 0, 0, 0, 2.3654046, 0, 0, 0, 0.19686514, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_5g6b6")
+mesh = SubResource("BoxMesh_dvvdh")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.0029619)
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 2.0
+autostart = true
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

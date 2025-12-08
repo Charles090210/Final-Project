@@ -1,0 +1,58 @@
+[gd_scene load_steps=7 format=3 uid="uid://md8cqqodn1yt"]
+
+[ext_resource type="ArrayMesh" uid="uid://brqmphouqg3xo" path="res://Godot 3D Platformer - Assets/Models/Characters/character-male-e.obj" id="1_kelma"]
+[ext_resource type="Script" uid="uid://2dgmpvpj88x" path="res://Scripts/player.gd" id="1_y8w33"]
+[ext_resource type="Script" uid="uid://c4n5t8kghrcvv" path="res://Scripts/player_model.gd" id="3_xa75v"]
+[ext_resource type="Texture2D" uid="uid://dciiq5lnj53f" path="res://Godot 3D Platformer - Assets/Sprites/hud_heartFull.png" id="4_58ae2"]
+[ext_resource type="Script" uid="uid://cm6kfitj1o2hj" path="res://Scripts/PlayerUI.gd" id="4_ivevv"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_kelma"]
+
+[node name="Player" type="CharacterBody3D" groups=["Player"]]
+script = ExtResource("1_y8w33")
+
+[node name="PlayerModel" type="MeshInstance3D" parent="."]
+mesh = ExtResource("1_kelma")
+script = ExtResource("3_xa75v")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.84148675, 0, 0, 0, 0.48169428, 0, 0, 0, 1, 0, 0.30016795, 0)
+shape = SubResource("CapsuleShape3D_kelma")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(-1, 0, -8.742278e-08, -1.2559624e-08, 0.98962635, 0.14366534, 8.651588e-08, 0.14366534, -0.98962635, 0, 0.6661099, -1.4863402)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+script = ExtResource("4_ivevv")
+
+[node name="HealthContainer" type="HBoxContainer" parent="CanvasLayer"]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Heart" type="TextureRect" parent="CanvasLayer/HealthContainer"]
+layout_mode = 2
+texture = ExtResource("4_58ae2")
+
+[node name="Heart2" type="TextureRect" parent="CanvasLayer/HealthContainer"]
+layout_mode = 2
+texture = ExtResource("4_58ae2")
+
+[node name="Heart3" type="TextureRect" parent="CanvasLayer/HealthContainer"]
+layout_mode = 2
+texture = ExtResource("4_58ae2")
+
+[node name="Heart4" type="TextureRect" parent="CanvasLayer/HealthContainer"]
+layout_mode = 2
+texture = ExtResource("4_58ae2")
+
+[node name="Heart5" type="TextureRect" parent="CanvasLayer/HealthContainer"]
+layout_mode = 2
+texture = ExtResource("4_58ae2")
+
+[node name="ScoreText" type="Label" parent="CanvasLayer"]
+offset_top = 58.0
+offset_right = 40.0
+offset_bottom = 81.0
+text = "Score:"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]

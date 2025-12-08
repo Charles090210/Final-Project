@@ -1,8 +1,19 @@
-[gd_scene load_steps=7 format=3 uid="uid://bbrty35xiqxhp"]
+[gd_scene load_steps=31 format=3 uid="uid://bbrty35xiqxhp"]
 
-[ext_resource type="Texture2D" uid="uid://ir1h7833dllq" path="res://Ground Texture/forest_floor_diff_4k.png" id="1_txmc1"]
-[ext_resource type="Texture2D" uid="uid://fdcf4v17ywvb" path="res://Ground Texture/forest_floor_nor_gl_4k.png" id="2_m1xhl"]
-[ext_resource type="Texture2D" uid="uid://byk8g5kghiwa1" path="res://Ground Texture/forest_floor_rough_4k.png" id="3_b0lfo"]
+[ext_resource type="Texture2D" uid="uid://ir1h7833dllq" path="res://Ground Textures/forest_floor_diff_4k.png" id="1_txmc1"]
+[ext_resource type="Texture2D" uid="uid://fdcf4v17ywvb" path="res://Ground Textures/forest_floor_nor_gl_4k.png" id="2_m1xhl"]
+[ext_resource type="Texture2D" uid="uid://byk8g5kghiwa1" path="res://Ground Textures/forest_floor_rough_4k.png" id="3_b0lfo"]
+[ext_resource type="ArrayMesh" uid="uid://j11uv8kfh12g" path="res://Godot 3D Platformer - Assets/Models/Platformer/block-grass-large.obj" id="4_b0lfo"]
+[ext_resource type="PackedScene" uid="uid://md8cqqodn1yt" path="res://Scene/player.tscn" id="5_xhqo6"]
+[ext_resource type="ArrayMesh" uid="uid://kvmfsjvddk5s" path="res://Godot 3D Platformer - Assets/Models/Platformer/block-grass-large-slope-steep-narrow.obj" id="6_j2plr"]
+[ext_resource type="ArrayMesh" uid="uid://cn4sk1mdgw3v3" path="res://Godot 3D Platformer - Assets/Models/Platformer/block-grass-large-slope-steep.obj" id="7_41dl6"]
+[ext_resource type="ArrayMesh" uid="uid://b3gftbtqb8wtl" path="res://Godot 3D Platformer - Assets/Models/Platformer/block-grass-curve.obj" id="8_0j0ef"]
+[ext_resource type="ArrayMesh" uid="uid://dmct4stdc7ek5" path="res://Godot 3D Platformer - Assets/Models/Platformer/block-grass-low-large.obj" id="9_werw8"]
+[ext_resource type="ArrayMesh" uid="uid://4e1q7i130mk4" path="res://Godot 3D Platformer - Assets/Models/Platformer/block-grass-overhang-corner.obj" id="10_q46c4"]
+[ext_resource type="ArrayMesh" uid="uid://lsa3bbgfhaea" path="res://Godot 3D Platformer - Assets/Models/Platformer/block-grass-overhang-large-slope.obj" id="11_dsmfi"]
+[ext_resource type="ArrayMesh" uid="uid://kske3f2vm0ci" path="res://Godot 3D Platformer - Assets/Models/Platformer/block-grass-overhang-narrow.obj" id="12_6swuq"]
+[ext_resource type="PackedScene" uid="uid://uwe5j201se8l" path="res://Scene/enemy.tscn" id="13_41dl6"]
+[ext_resource type="PackedScene" uid="uid://dmp0c0yn05u42" path="res://Scene/coin.tscn" id="14_0j0ef"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xhqo6"]
 albedo_texture = ExtResource("1_txmc1")
@@ -16,15 +27,173 @@ size = Vector2(300, 300)
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_txmc1"]
 
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_68grq"]
+points = PackedVector3Array(-0.75368977, 0.875, -1.041062, -0.72637916, 1, -1.0000962, 0.75348604, 0.875, -1.041062, -0.72637916, 0, -1.0000962, -0.91999876, 0, -0.91999876, -0.95688844, 0.875, -0.95688844, -0.91999876, 1, -0.91999876, 0.7261754, 1, -1.0000962, 0.91979504, 1, -0.91999876, 0.9566847, 0.875, -0.95688844, 0.91979504, 0, -0.91999876, 0.7261754, 0, -1.0000962, -1.0000962, 0, -0.72637916, -1.041062, 0.875, -0.75368977, -1.0000962, 1, -0.72637916, 0.99989235, 1, -0.72637916, 1.0408581, 0.875, -0.75368977, 0.99989235, 0, -0.72637916, -1.0000962, 0, 0.7261754, -1.041062, 0.875, 0.75348604, -1.0000962, 1, 0.7261754, 0.99989235, 1, 0.7261754, 1.0408581, 0.875, 0.75348604, 0.99989235, 0, 0.7261754, -0.91999876, 0, 0.91979504, -0.95688844, 0.875, 0.9566847, -0.91999876, 1, 0.91979504, 0.91979504, 1, 0.91979504, 0.9566847, 0.875, 0.9566847, 0.91979504, 0, 0.91979504, -0.72637916, 0, 0.99989235, -0.75368977, 0.875, 1.0408581, -0.72637916, 1, 0.99989235, 0.7261754, 1, 0.99989235, 0.75348604, 0.875, 1.0408581, 0.7261754, 0, 0.99989235)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_j2plr"]
+points = PackedVector3Array(-0.22625479, 0.02053118, 0.8034616, 0.22614884, 0.02053118, 0.8034616, -0.25368923, 0.10817301, 0.9014403, -0.4198848, 0.060541585, 0.7340222, -0.5000697, 0.053754106, 0.5664223, -0.5000697, 0.053754106, -0.691486, -0.4198848, 0.053754106, -0.8592677, -0.22625479, 0.053754106, -0.9285254, 0.41977888, 0.060541585, 0.7340222, 0.2535833, 0.10817301, 0.9014403, 0.22614884, 0.053754106, -0.9285254, 0.41977888, 0.053754106, -0.8592677, 0.49996376, 0.053754106, -0.691486, 0.49996376, 0.053754106, 0.5664223, -0.22625479, 0.23701604, 0.9285254, -0.4198848, 0.27702644, 0.85908586, -0.4569584, 0.15032683, 0.82854706, -0.5410625, 0.25190088, 0.6525853, -0.5410625, 1.0055493, -0.6527672, -0.4569584, 1.1071233, -0.8287289, -0.4198848, 0.9804236, -0.8592677, -0.22625479, 1.020434, -0.9285254, 0.4568525, 0.15032683, 0.82854706, 0.41977888, 0.27702644, 0.85908586, 0.22614884, 0.23701604, 0.9285254, 0.22614884, 1.020434, -0.9285254, 0.41977888, 0.9804236, -0.8592677, 0.4568525, 1.1071233, -0.8287289, 0.5410625, 1.0055493, -0.6527672, 0.5410625, 0.25190088, 0.6525853, -0.22625479, 1.237038, -0.80364347, -0.4198848, 1.1969085, -0.734204, -0.5000697, 1.1000977, -0.5666041, -0.5000697, 0.37383735, 0.69130415, -0.25368923, 1.1492771, -0.9016222, 0.49996376, 0.37383735, 0.69130415, 0.49996376, 1.1000977, -0.5666041, 0.41977888, 1.1969085, -0.734204, 0.22614884, 1.237038, -0.80364347, 0.2535833, 1.1492771, -0.9016222)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_41dl6"]
+points = PackedVector3Array(-0.22625479, 0.02053118, 0.8034616, 0.22614884, 0.02053118, 0.8034616, -0.25368923, 0.10817301, 0.9014403, -0.4198848, 0.060541585, 0.7340222, -0.5000697, 0.053754106, 0.5664223, -0.5000697, 0.053754106, -0.691486, -0.4198848, 0.053754106, -0.8592677, -0.22625479, 0.053754106, -0.9285254, 0.41977888, 0.060541585, 0.7340222, 0.2535833, 0.10817301, 0.9014403, 0.22614884, 0.053754106, -0.9285254, 0.41977888, 0.053754106, -0.8592677, 0.49996376, 0.053754106, -0.691486, 0.49996376, 0.053754106, 0.5664223, -0.22625479, 0.23701604, 0.9285254, -0.4198848, 0.27702644, 0.85908586, -0.4569584, 0.15032683, 0.82854706, -0.5410625, 0.25190088, 0.6525853, -0.5410625, 1.0055493, -0.6527672, -0.4569584, 1.1071233, -0.8287289, -0.4198848, 0.9804236, -0.8592677, -0.22625479, 1.020434, -0.9285254, 0.4568525, 0.15032683, 0.82854706, 0.41977888, 0.27702644, 0.85908586, 0.22614884, 0.23701604, 0.9285254, 0.22614884, 1.020434, -0.9285254, 0.41977888, 0.9804236, -0.8592677, 0.4568525, 1.1071233, -0.8287289, 0.5410625, 1.0055493, -0.6527672, 0.5410625, 0.25190088, 0.6525853, -0.22625479, 1.237038, -0.80364347, -0.4198848, 1.1969085, -0.734204, -0.5000697, 1.1000977, -0.5666041, -0.5000697, 0.37383735, 0.69130415, -0.25368923, 1.1492771, -0.9016222, 0.49996376, 0.37383735, 0.69130415, 0.49996376, 1.1000977, -0.5666041, 0.41977888, 1.1969085, -0.734204, 0.22614884, 1.237038, -0.80364347, 0.2535833, 1.1492771, -0.9016222)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_0j0ef"]
+points = PackedVector3Array(-0.72637916, -3.0338764e-05, -0.9285254, -0.72637916, 0.9666491, -0.9285254, 0.7261754, -3.0338764e-05, -0.9285254, -0.72637916, -0.03325325, 0.8034616, -0.91999876, -3.0338764e-05, -0.8592677, -0.91999876, 0.9266387, -0.8592677, -0.75368977, 1.0954921, -0.9016222, 0.7261754, 0.9666491, -0.9285254, 0.91979504, -3.0338764e-05, -0.8592677, 0.7261754, -0.03325325, 0.8034616, -0.75368977, 0.05438855, 0.9014403, -0.91999876, 0.0067571364, 0.7340222, -1.0000962, -3.0338764e-05, 0.5664223, -1.0000962, -3.0338764e-05, -0.691486, -1.041062, 0.9517643, -0.6527672, -0.95688844, 1.0533384, -0.8287289, -0.72637916, 1.183253, -0.80364347, 0.75348604, 1.0954921, -0.9016222, -0.91999876, 1.1431235, -0.734204, 0.91979504, 0.9266387, -0.8592677, 0.9566847, 1.0533384, -0.8287289, 1.0408581, 0.9517643, -0.6527672, 0.99989235, -3.0338764e-05, -0.691486, 0.99989235, -3.0338764e-05, 0.5664223, 0.91979504, 0.0067571364, 0.7340222, 0.75348604, 0.05438855, 0.9014403, -0.91999876, 0.2232419, 0.85908586, -0.95688844, 0.09654234, 0.82854706, -0.72637916, 0.1832315, 0.9285254, -1.041062, 0.19811632, 0.6525853, -1.0000962, 1.0463127, -0.5666041, 0.7261754, 1.183253, -0.80364347, 0.91979504, 1.1431235, -0.734204, 0.99989235, 1.0463127, -0.5666041, 1.0408581, 0.19811632, 0.6525853, 0.9566847, 0.09654234, 0.82854706, 0.7261754, 0.1832315, 0.9285254, 0.91979504, 0.2232419, 0.85908586, -1.0000962, 0.32005274, 0.69130415, 0.99989235, 0.32005274, 0.69130415)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_werw8"]
+points = PackedVector3Array(-0.75368977, 0.875, -1.041062, -0.72637916, 1, -1.0000962, 0.75348604, 0.875, -1.041062, -0.72637916, 0, -1.0000962, -0.91999876, 0, -0.91999876, -0.95688844, 0.875, -0.95688844, -0.91999876, 1, -0.91999876, 0.7261754, 1, -1.0000962, 0.91979504, 1, -0.91999876, 0.9566847, 0.875, -0.95688844, 0.91979504, 0, -0.91999876, 0.7261754, 0, -1.0000962, -1.0000962, 0, -0.72637916, -1.041062, 0.875, -0.75368977, -1.0000962, 1, -0.72637916, 0.99989235, 1, -0.72637916, 1.0408581, 0.875, -0.75368977, 0.99989235, 0, -0.72637916, -1.0000962, 0, 0.7261754, -1.041062, 0.875, 0.75348604, -1.0000962, 1, 0.7261754, 0.99989235, 1, 0.7261754, 1.0408581, 0.875, 0.75348604, 0.99989235, 0, 0.7261754, -0.91999876, 0, 0.91979504, -0.95688844, 0.875, 0.9566847, -0.91999876, 1, 0.91979504, 0.91979504, 1, 0.91979504, 0.9566847, 0.875, 0.9566847, 0.91979504, 0, 0.91979504, -0.72637916, 0, 0.99989235, -0.75368977, 0.875, 1.0408581, -0.72637916, 1, 0.99989235, 0.7261754, 1, 0.99989235, 0.75348604, 0.875, 1.0408581, 0.7261754, 0, 0.99989235)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_q46c4"]
+points = PackedVector3Array(0, 1, 0.39996088, 0, 1, -0.40005875, -0.2590055, 0.9658379, 0.39996088, -0.23277211, 0.86844164, 0.5, 0, 0.89907986, 0.5, 0.23257637, 0.86844164, 0.5, 0.2588097, 0.9658379, 0.39996088, 0, 0.89907986, -0.5, -0.23277211, 0.86844164, -0.5, -0.2590055, 0.9658379, -0.40005875, 0.2588097, 0.9658379, -0.40005875, 0.23257637, 0.86844164, -0.5, -0.5, 0.8659945, 0.39996088, -0.44968677, 0.77858263, 0.5, 0.44949102, 0.77858263, 0.5, 0.5, 0.8659945, 0.39996088, -0.44968677, 0.77858263, -0.5, -0.5, 0.8659945, -0.40005875, 0.5, 0.8659945, -0.40005875, 0.44949102, 0.77858263, -0.5, -0.7071261, 0.7070282, 0.39996088, -0.63586533, 0.6357674, 0.5, 0.6356696, 0.6357674, 0.5, 0.7069303, 0.7070282, 0.39996088, -0.63586533, 0.6357674, -0.5, -0.7071261, 0.7070282, -0.40005875, 0.7069303, 0.7070282, -0.40005875, 0.6356696, 0.6357674, -0.5, -0.8660924, 0.5, 0.39996088, -0.7787784, 0.449491, 0.5, 0.7785826, 0.449491, 0.5, 0.8658966, 0.5, 0.39996088, -0.7787784, 0.449491, -0.5, -0.8660924, 0.5, -0.40005875, 0.8658966, 0.5, -0.40005875, 0.7785826, 0.449491, -0.5, -0.96593577, 0.25880972, 0.39996088, -0.86863744, 0.23267424, 0.5, 0.8684417, 0.23267424, 0.5, 0.96573997, 0.25880972, 0.39996088, -0.86863744, 0.23267424, -0.5, -0.96593577, 0.25880972, -0.40005875, 0.96573997, 0.25880972, -0.40005875, 0.8684417, 0.23267424, -0.5, -1, 0, 0.39996088, -0.8991778, 0, 0.5, 0.89898205, 0, 0.5, 1, 0, 0.39996088, -0.8991778, 0, -0.5, -1, 0, -0.40005875, 1, 0, -0.40005875, 0.89898205, 0, -0.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_dsmfi"]
+points = PackedVector3Array(-0.75368977, 0.375, -1.041062, -0.72637916, 0.5, -1.0000962, 0.75348604, 0.375, -1.041062, -0.72637916, 0, -1.0000962, -0.91999876, 0, -0.91999876, -0.95688844, 0.375, -0.95688844, -0.91999876, 0.5, -0.91999876, 0.7261754, 0.5, -1.0000962, 0.91979504, 0.5, -0.91999876, 0.9566847, 0.375, -0.95688844, 0.91979504, 0, -0.91999876, 0.7261754, 0, -1.0000962, -1.0000962, 0, -0.72637916, -1.041062, 0.375, -0.75368977, -1.0000962, 0.5, -0.72637916, 0.99989235, 0.5, -0.72637916, 1.0408581, 0.375, -0.75368977, 0.99989235, 0, -0.72637916, -1.0000962, 0, 0.7261754, -1.041062, 0.375, 0.75348604, -1.0000962, 0.5, 0.7261754, 0.99989235, 0.5, 0.7261754, 1.0408581, 0.375, 0.75348604, 0.99989235, 0, 0.7261754, -0.91999876, 0, 0.91979504, -0.95688844, 0.375, 0.9566847, -0.91999876, 0.5, 0.91979504, 0.91979504, 0.5, 0.91979504, 0.9566847, 0.375, 0.9566847, 0.91979504, 0, 0.91979504, -0.72637916, 0, 0.99989235, -0.75368977, 0.375, 1.0408581, -0.72637916, 0.5, 0.99989235, 0.7261754, 0.5, 0.99989235, 0.75348604, 0.375, 1.0408581, 0.7261754, 0, 0.99989235)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_6swuq"]
+points = PackedVector3Array(-0.25368923, 0.875, -0.5410625, -0.18843973, 0.682361, -0.5410625, -0.22625479, 8.014615e-33, -0.5000697, -0.30866408, 0.6801096, -0.51839465, -0.4569584, 0.875, -0.4569584, -0.22625479, 1, -0.5000697, 0.2535833, 0.875, -0.5410625, 0, 0.6002349, -0.5410625, -0.4198848, 8.014615e-33, -0.4198848, -0.4569584, 0.6002349, -0.4569584, 0.22614884, 8.014615e-33, -0.5000697, -0.4198848, 1, -0.4198848, -0.51839465, 0.6801096, -0.30866408, -0.5410625, 0.875, -0.25368923, -0.5000697, 1, -0.22625479, 0.22614884, 1, -0.5000697, 0.30855817, 0.6801096, -0.51839465, 0.18833381, 0.682361, -0.5410625, 0.4568525, 0.875, -0.4569584, -0.5000697, 8.014615e-33, -0.22625479, 0.4568525, 0.6002349, -0.4569584, 0.41977888, 8.014615e-33, -0.4198848, -0.5410625, 0.682361, -0.18843973, -0.5410625, 0.875, 0.2535833, -0.5000697, 1, 0.22614884, 0.41977888, 1, -0.4198848, 0.5410625, 0.875, -0.25368923, 0.51828873, 0.6801096, -0.30866408, -0.5410625, 0.6002349, 0, -0.5000697, 8.014615e-33, 0.22614884, 0.49996376, 8.014615e-33, -0.22625479, -0.5410625, 0.682361, 0.18833381, -0.51839465, 0.6801096, 0.30855817, -0.4569584, 0.875, 0.4568525, -0.4198848, 1, 0.41977888, 0.49996376, 1, -0.22625479, 0.5410625, 0.875, 0.2535833, 0.5410625, 0.682361, -0.18843973, -0.4569584, 0.6002349, 0.4568525, -0.4198848, 8.014615e-33, 0.41977888, 0.5410625, 0.6002349, 0, 0.49996376, 8.014615e-33, 0.22614884, -0.30866408, 0.6801096, 0.51828873, -0.25368923, 0.875, 0.5410625, -0.22625479, 1, 0.49996376, 0.49996376, 1, 0.22614884, 0.51828873, 0.6801096, 0.30855817, 0.5410625, 0.682361, 0.18833381, 0.41977888, 1, 0.41977888, 0.4568525, 0.875, 0.4568525, -0.22625479, 8.014615e-33, 0.49996376, 0.4568525, 0.6002349, 0.4568525, 0.41977888, 8.014615e-33, 0.41977888, -0.18843973, 0.682361, 0.5410625, 0.2535833, 0.875, 0.5410625, 0.22614884, 1, 0.49996376, 0.30855817, 0.6801096, 0.51828873, 0, 0.6002349, 0.5410625, 0.22614884, 8.014615e-33, 0.49996376, 0.18833381, 0.682361, 0.5410625)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_wyh1x"]
+points = PackedVector3Array(1.0408584, 0.18442509, 0.72605336, 0.9998926, 0.31232393, 0.73196435, 0.91979516, 0.26220262, 0.91907585, 0.9566848, 0.1318872, 0.9225408, 1.0182356, -0.017939717, 0.72870314, 1.0408584, 0.015176147, 0.61394954, 1.0408584, 0.57456577, -0.72986996, 0.9998926, 0.68823373, -0.6709645, 0.91979516, 0.73835504, -0.8578721, -0.91999876, 0.26220262, 0.91907585, 0.72617555, 0.24143806, 0.99652946, 0.75348616, 0.11004862, 1.003867, 0.72617555, 0.75911963, -0.9353257, 0.9566848, -0.13348724, 0.85140586, 1.0408584, -0.015881166, 0.4123664, 1.0408584, 0.37184298, -0.71723276, 1.0182356, 0.40057325, -0.8332093, 0.9566848, 0.62719315, -0.92615354, 0.75348616, 0.64894223, -1.0074798, -0.95688844, 0.1318872, 0.9225408, -0.75368977, 0.11004862, 1.003867, -0.72637916, 0.24143806, 0.99652946, -0.72637916, 0.75911963, -0.9353257, -0.91999876, 0.73835504, -0.8578721, -1.0000962, 0.31232393, 0.73196435, -1.041062, 0.18442509, 0.72605336, 0.50239205, -0.1552363, 0.9327322, 0.6888783, -0.075937234, 0.95393, 0.80851483, -0.07226764, 0.9313053, 0.91979516, -3.924966e-05, -0.92268854, 0.9998926, -3.924966e-05, -0.73578084, 1.0408584, 0.24421263, -0.5582491, 0.9566848, 0.36181873, -0.9972886, 0.80851483, 0.45481163, -1.0358115, 0.6888783, 0.46295637, -1.0572132, -0.75368977, 0.64894223, -1.0074798, -0.95688844, -0.13348724, 0.85140586, -1.018439, -0.017939717, 0.72870314, -0.80871844, -0.07226764, 0.9313053, -0.6890819, -0.075937234, 0.95393, -0.50259566, -0.1552363, 0.9327322, -0.95688844, 0.62719315, -0.92615354, -1.041062, 0.57456577, -0.72986996, -1.0000962, 0.68823373, -0.6709645, -1.041062, 0.015176147, 0.61394954, 0.72617555, -3.924966e-05, -1.0001421, 0.50239205, 0.38365728, -1.078411, -0.6890819, 0.46295637, -1.0572132, -0.80871844, 0.45481163, -1.0358115, -0.95688844, 0.36181873, -0.9972886, -1.041062, -0.015881166, 0.4123664, -1.0000962, -3.924966e-05, -0.7384306, -0.91999876, -3.924966e-05, -0.92268854, -0.72637916, -3.924966e-05, -1.0001421, -1.018439, 0.40057325, -0.8332093, -1.041062, 0.37184298, -0.71723276, -0.50259566, 0.38365728, -1.078411, -1.041062, 0.24421263, -0.5582491)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_3lspw"]
+points = PackedVector3Array(-0.3910625, 0.71016055, 0, -0.35002697, 0, -0.07625261, -0.35002697, 0, 0.07617602, -0.3910625, 0.75939703, 0.07694161, -0.3910625, 0.75939703, -0.0770182, -0.36832452, 0.6801096, -0.1586299, -0.30692434, 0.6002349, -0.30692434, -0.26986986, 0, -0.26986986, -0.26986986, 0, 0.26979327, -0.30692434, 0.6002349, 0.30684775, -0.36832452, 0.6801096, 0.1585533, -0.3910625, 0.875, 0.10358408, -0.3910625, 0.875, -0.10366067, -0.30692434, 0.875, -0.30692434, -0.15862985, 0.6801096, -0.36832452, -0.07625255, 0, -0.35002697, -0.07625255, 0, 0.34995037, -0.15862985, 0.6801096, 0.36824793, -0.10366061, 0.875, 0.3910625, -0.30692434, 0.875, 0.30684775, -0.35002697, 1, 0.07617602, -0.35002697, 1, -0.07625261, -0.26986986, 1, -0.26986986, -0.07625255, 1, -0.35002697, -0.10366061, 0.875, -0.3910625, -0.07701814, 0.75939703, -0.3910625, -7.650256e-05, 0.71016055, -0.3910625, 0.07617611, 0, -0.35002697, 0.07617611, 0, 0.34995037, -7.650256e-05, 0.71016055, 0.3910625, -0.07701814, 0.75939703, 0.3910625, 0.10358417, 0.875, 0.3910625, -0.07625255, 1, 0.34995037, -0.26986986, 1, 0.26979327, 0.07617611, 1, -0.35002697, 0.10358417, 0.875, -0.3910625, 0.0769417, 0.75939703, -0.3910625, 0.30684787, 0.6002349, -0.30692434, 0.2697934, 0, -0.26986986, 0.15855342, 0.6801096, -0.36832452, 0.2697934, 0, 0.26979327, 0.30684787, 0.6002349, 0.30684775, 0.15855342, 0.6801096, 0.36824793, 0.0769417, 0.75939703, 0.3910625, 0.30684787, 0.875, 0.30684775, 0.2697934, 1, 0.26979327, 0.07617611, 1, 0.34995037, 0.2697934, 1, -0.26986986, 0.30684787, 0.875, -0.30692434, 0.3682481, 0.6801096, -0.1586299, 0.34995055, 0, -0.07625261, 0.34995055, 0, 0.07617602, 0.3682481, 0.6801096, 0.1585533, 0.39098608, 0.875, 0.10358408, 0.34995055, 1, 0.07617602, 0.34995055, 1, -0.07625261, 0.39098608, 0.875, -0.10366067, 0.39106262, 0.75939703, -0.0770182, 0.39106262, 0.71016055, 0, 0.39098608, 0.75939703, 0.07694161)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_b0lfo"]
+sky_top_color = Color(0.5295408, 0.41935658, 0.3896901, 1)
+sky_horizon_color = Color(0.86414975, 0.58546436, 0.29683426, 1)
+sky_curve = 6.4547276
+ground_bottom_color = Color(0.13164225, 0.16639751, 0.28831947, 1)
+ground_horizon_color = Color(0.88192856, 0.56482327, 0.41897455, 1)
+
+[sub_resource type="Sky" id="Sky_b0lfo"]
+sky_material = SubResource("ProceduralSkyMaterial_b0lfo")
+
+[sub_resource type="Environment" id="Environment_xhqo6"]
+background_mode = 2
+sky = SubResource("Sky_b0lfo")
+ssao_enabled = true
+volumetric_fog_enabled = true
+
 [node name="level1" type="Node3D"]
 
 [node name="Platform" type="Node" parent="."]
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Platform"]
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Platform/StaticBody3D"]
+[node name="Ground" type="MeshInstance3D" parent="Platform"]
 material_override = SubResource("StandardMaterial3D_xhqo6")
 mesh = SubResource("PlaneMesh_68grq")
+skeleton = NodePath("StaticBody3D")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform/StaticBody3D"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Platform/Ground"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform/Ground/StaticBody3D"]
 shape = SubResource("WorldBoundaryShape3D_txmc1")
+
+[node name="BlockGrassLarge" type="MeshInstance3D" parent="Platform"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07959366, 3.7403603, 0.45731354)
+mesh = ExtResource("4_b0lfo")
+skeleton = NodePath("../..")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Platform/BlockGrassLarge"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform/BlockGrassLarge/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_68grq")
+
+[node name="BlockGrassLargeSlopeSteepNarrow" type="MeshInstance3D" parent="Platform"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5040183, 4.2339787, 3.6678793)
+mesh = ExtResource("6_j2plr")
+skeleton = NodePath("../../Environment")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Platform/BlockGrassLargeSlopeSteepNarrow"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform/BlockGrassLargeSlopeSteepNarrow/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_j2plr")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="Platform/BlockGrassLargeSlopeSteepNarrow"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform/BlockGrassLargeSlopeSteepNarrow/StaticBody3D2"]
+shape = SubResource("ConvexPolygonShape3D_41dl6")
+
+[node name="BlockGrassLargeSlopeSteep" type="MeshInstance3D" parent="Platform"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7498405, 3.7774081, 13.212937)
+mesh = ExtResource("7_41dl6")
+skeleton = NodePath("../../Environment")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Platform/BlockGrassLargeSlopeSteep"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform/BlockGrassLargeSlopeSteep/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_0j0ef")
+
+[node name="BlockGrassLarge2" type="MeshInstance3D" parent="Platform"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.577528, 3.5498247, 3.0990531)
+mesh = ExtResource("4_b0lfo")
+skeleton = NodePath("../../Environment")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Platform/BlockGrassLarge2"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform/BlockGrassLarge2/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_werw8")
+
+[node name="BlockGrassCurve" type="MeshInstance3D" parent="Platform"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3303888, 3.7839832, 10.219202)
+mesh = ExtResource("8_0j0ef")
+skeleton = NodePath("../../Environment")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Platform/BlockGrassCurve"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform/BlockGrassCurve/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_q46c4")
+
+[node name="BlockGrassLowLarge" type="MeshInstance3D" parent="Platform"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5318246, 4.243536, 7.2704134)
+mesh = ExtResource("9_werw8")
+skeleton = NodePath("../../Environment")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Platform/BlockGrassLowLarge"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform/BlockGrassLowLarge/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_dsmfi")
+
+[node name="BlockGrassOverhangCorner" type="MeshInstance3D" parent="Platform"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7474227, 3.88061, 13.311218)
+mesh = ExtResource("10_q46c4")
+skeleton = NodePath("../../Environment")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Platform/BlockGrassOverhangCorner"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform/BlockGrassOverhangCorner/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_6swuq")
+
+[node name="BlockGrassOverhangLargeSlope" type="MeshInstance3D" parent="Platform"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.486251, 4.6969767, 7.4200354)
+mesh = ExtResource("11_dsmfi")
+skeleton = NodePath("../../Environment")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Platform/BlockGrassOverhangLargeSlope"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform/BlockGrassOverhangLargeSlope/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_wyh1x")
+
+[node name="BlockGrassOverhangNarrow" type="MeshInstance3D" parent="Platform"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2587922, 4.031764, 10.804697)
+mesh = ExtResource("12_6swuq")
+skeleton = NodePath("../../Environment")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Platform/BlockGrassOverhangNarrow"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform/BlockGrassOverhangNarrow/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_3lspw")
+
+[node name="Environment" type="Node" parent="."]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment"]
+environment = SubResource("Environment_xhqo6")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment"]
+
+[node name="Enemy" parent="." instance=ExtResource("13_41dl6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3693566, 4.743536, 7.384663)
+
+[node name="Coin" parent="." instance=ExtResource("14_0j0ef")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5667822, 4.5498247, 3.097657)
+
+[node name="Player" parent="." instance=ExtResource("5_xhqo6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19569612, 6.3495245, 0.6411438)

@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://dmp0c0yn05u42"]
+
+[ext_resource type="Script" uid="uid://bkrs44rcbjcka" path="res://Scripts/coin.gd" id="1_5e757"]
+[ext_resource type="ArrayMesh" uid="uid://cv2bpf4seiqu7" path="res://Godot 3D Platformer - Assets/Models/Platformer/coin-gold.obj" id="2_1g4lx"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_o6s8f"]
+points = PackedVector3Array(-0.1732051, 0.1, -0.075, 0, 0, -0.075, -0.1732051, 0.1, 0.075, -0.1732051, 0.29999998, -0.075, 0, 0, 0.075, 0.1732051, 0.1, -0.075, -0.1732051, 0.29999998, 0.075, 0, 0.4, -0.075, 0.1732051, 0.1, 0.075, 0.1732051, 0.29999998, -0.075, 0, 0.4, 0.075, 0.1732051, 0.29999998, 0.075)
+
+[node name="Coin" type="Area3D"]
+script = ExtResource("1_5e757")
+
+[node name="CoinGold" type="MeshInstance3D" parent="."]
+mesh = ExtResource("2_1g4lx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("ConvexPolygonShape3D_o6s8f")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
